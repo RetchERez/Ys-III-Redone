@@ -5,6 +5,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from baseline import OFFSET, apply_ips, encode_ips, validate_rom
+from enemy_progression import edits as enemy_progression_edits
 
 
 # These edits fit in the original routines and allocate no additional RAM.
@@ -59,7 +60,7 @@ ELFEILU_BODY_ORIGINAL = bytes.fromhex('f8003000001a0000 ff3228 1e1e10002d')
 ELFEILU_BODY_REPLACEMENT = bytes.fromhex('f8003000001a0000 a51c16 1e1e10002d')
 ELFEILU_BLADE_OFFSET = 0x0B8C40
 ELFEILU_BLADE_ORIGINAL = bytes.fromhex('8000800011000000 0126 0000008c002d')
-ELFEILU_BLADE_REPLACEMENT = bytes.fromhex('8000800011000000 011a 0000008c002d')
+ELFEILU_BLADE_REPLACEMENT = bytes.fromhex('8000800011000000 0115 0000008c002d')
 
 
 # Lava arena role $30. Keep the complete native sequence and 255 HP.
@@ -122,7 +123,8 @@ EX_GARLAND_EDITS = (
 
 def build(rom, *, combat, experience, dulan=False, elfeilu=False, wyvern=False,
           istersiva=False,
-          mountain_and_castle=False, garland=False, galbalan=False, ex_garland=False):
+          mountain_and_castle=False, garland=False, galbalan=False, ex_garland=False,
+          enemy_progression=False):
     validate_rom(rom)
     edits = [(OFFSET, bytes([0x14]), bytes([0x28]))]
     if combat:
@@ -155,6 +157,8 @@ def build(rom, *, combat, experience, dulan=False, elfeilu=False, wyvern=False,
         edits.extend(GALBALAN_EDITS)
     if ex_garland:
         edits.extend(EX_GARLAND_EDITS)
+    if enemy_progression:
+        edits.extend(enemy_progression_edits(rom))
     for address, original, replacement in edits:
         if len(original) != len(replacement):
             raise ValueError(f'Edit changes routine length at {address:06X}')
@@ -241,6 +245,7 @@ def main():
     parser.add_argument('--ex-garland', action='store_true')
     parser.add_argument('--galbalan', action='store_true', help='Include the final boss tuning experiment')
     parser.add_argument('--shortcuts', action='store_true')
+    parser.add_argument('--enemy-progression', action='store_true')
     parser.add_argument('--quarry-reactions', action='store_true')
     parser.add_argument('--rings', type=Path, metavar='ASAR', help='Build the ring prototype using Asar 1.91')
     args = parser.parse_args()
@@ -249,7 +254,8 @@ def main():
                   dulan=args.dulan, elfeilu=args.elfeilu, wyvern=args.wyvern,
                   istersiva=args.istersiva,
                   mountain_and_castle=args.mountain_and_castle, garland=args.garland,
-                  galbalan=args.galbalan, ex_garland=args.ex_garland)
+                  galbalan=args.galbalan, ex_garland=args.ex_garland,
+                  enemy_progression=args.enemy_progression)
     if (args.shops or args.shortcuts or args.gilan or args.quarry_reactions) and not args.rings:
         parser.error('Assembly modules require the assembler provided by --rings')
     if args.rings:

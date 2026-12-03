@@ -10,7 +10,7 @@ patcher. The original ROM is 1,048,576 bytes. The patched ROM is a
 copy the original 8 KiB SRAM file to the patched game's save filename.
 
 Original ROM CRC32  64A91E64
-Patched ROM CRC32   634291B2
+Patched ROM CRC32   B6FB8F3C
 IPS SHA-256         203258739fe3d2d1f62040e2bf542a4b6e109d184ad6985219a98aeb3f49a8e6
 
 COMBAT AND PROGRESSION
@@ -94,7 +94,7 @@ Galbalan core                255/222/160     255/145/108
 ADDITIONAL ATTACK STATS
 Enemy part or hazard                    Original   Redone
 Gilan body, all 13 sections ($23)             65       38
-Elfeilu blade projectile ($8C)                38       26
+Elfeilu blade projectile ($8C)                38       21
 Istersiva moving crystal ($8F)                80       46
 Istersiva moving crystal ($8E)                80       46
 Istersiva spike ($90)                        100       64
@@ -106,6 +106,48 @@ Garland/EX projectile ($97)                  120      105
 Galbalan phase-two projectile ($A8)          120      114
 Galbalan phase-two projectile ($A7)          120      114
 Galbalan ground beam ($A9)                   190      170
+
+REGULAR ENEMIES (HP / attack / defense)
+Rows combine identical spawn records. Roles are hexadecimal game IDs.
+Rings are off for the damage targets. Stages assume ordinary equipment.
+
+Area                 Role   Original      Redone        Spawns
+Quarry entrance      $08    12/12/2       12/12/2       11
+Quarry entrance      $09    10/12/2       10/12/2       7
+Waterfall            $0C    20/9/20       20/9/11       5
+Waterfall            $0D    30/24/11      30/24/11      10
+Quarry slimes        $0A    80/50/22      42/27/7       3
+After Dulan          $0A    80/50/22      70/39/22      9
+Ilvern               $14    70/40/22      70/37/22      5
+Ilvern               $15    70/45/14      70/37/14      8
+Ilvern               $17    50/40/20      50/31/20      4
+Ilvern               $18    50/38/20      50/31/20      18
+Ilvern               $19    70/60/27      70/45/27      3
+Ilvern               $1A    80/40/25      78/37/23      4
+Lava Zone            $1E    50/48/18      50/47/18      12
+Lava Zone            $1F    60/40/16      60/40/16      21
+Lava Zone            $28    60/40/16      60/40/16      1
+Cursed Mine          $0B    120/85/35     112/67/35     14
+Cursed Mine          $0E    100/50/20     100/50/20     13
+Eldam approach       $3C    120/60/30     117/60/29     2
+Eldam heights        $3C    120/60/30     117/60/30     13
+Eldam heights        $41    140/85/60     126/77/60     20
+Eldam heights        $43    150/95/70     126/77/70     2
+Castle               $4C    120/100/75    120/100/75    5
+Castle               $4D    100/90/70     100/89/70     4
+Castle               $50    150/110/80    150/105/71    5
+Castle               $51    150/100/65    150/100/65    7
+Castle               $52    150/80/50     150/80/50     15
+Clock Tower          $5B    180/120/110   180/120/79    6
+Clock Tower          $5C    170/100/80    170/100/69    7
+Clock Tower          $5E    160/100/80    160/100/61    8
+Clock Tower          $79    150/100/65    150/100/65    1
+Galbalan's Island    $78    255/160/100   255/160/99    15
+
+Regular-enemy tuning checks how many sword hits an enemy takes and how
+much contact damage it deals with an area-appropriate ringless loadout.
+The caps rise with Adol's HP and available gear. Some original values
+already meet the targets. Enemy XP, gold, and placements are unchanged.
 
 SHOP PRICES (gold)
 Item                             Original   Redone
@@ -128,8 +170,10 @@ ended in defeat. Two missed lightning dodges still left 92 HP before recovery in
 a separate winning replay. Galbalan cleared ringless at levels 14 and 16.
 
 The pacing spot checks used regular gear with no rings. At level 2,
-Adol reached Robert's Pendant using one Herb and beat Dulan in a separate
-run with 9 of 30 HP left and no Herb. At level 6, Gilan cleared with
+Adol defeated a Quarry slime in six Short Sword hits. The slime hit for
+10 HP, down from 28 in the previous build. Dulan cleared with 9 of 30 HP
+left and no Herb. At level 4, Elfeilu cleared in 12 Long Sword hits with
+one Herb and 2 of 50 HP before recovery. At level 6, Gilan cleared with
 Chain Mail and one Herb. Wyvern cleared with the starter Leather Armor
 and no damage. With 32,500 starting XP, the first Garland victory added
 7,500 XP and promoted Adol to level 14, the tested level for both final

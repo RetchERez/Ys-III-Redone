@@ -8,6 +8,7 @@ The input was an unheadered USA ROM, CRC32 `64A91E64`. The build was assembled t
 | Movement | A matched quarry comparison kept the same position, jump, and pose traces for single-step movement, reversal, and attack input. The HP trace differed when the original rectangle registered a hit. |
 | Experience | Flooring the normal 150% reward, a separate 150% scripted award increment, 16-bit saturation, and multiple promotions across original level thresholds |
 | Rings | Final damage multipliers, four upkeep rates, eligible Healing time, cross-ring counter isolation, controller shortcuts, pause, depletion, and warm-save state reset |
+| Regular enemies | Both native spawn tables were checked. Live comparisons covered ordinary targets in the Quarry, Ilvern Ruins, Clock Tower, and Galbalan's Island. The exact old and revised spawn stats appear in README.txt. |
 | Economy | Native quote, affordability, and debit checks for eight price reductions, and the recharge transaction |
 | Encounter pacing | Individual ringless clears across the 13 named bosses with stage-appropriate gear. Separate input routes demonstrate that mistiming, staying inside a hazard, and rushing into some encounters can still cause deaths. |
 | Persistence | Native 8 KiB saves, original byte layout, reload from title, defeat flags, and quest awards on selected encounters |

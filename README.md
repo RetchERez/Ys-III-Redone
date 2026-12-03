@@ -17,9 +17,9 @@ A balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wanderers f
 | ROM | CRC32 |
 | --- | --- |
 | Original USA ROM | `64A91E64` |
-| Patched ROM | `634291B2` |
+| Patched ROM | `B6FB8F3C` |
 
-Pacing spot checks covered level 2 in the Quarry, level 6 in the middle game, and level 14 in the finale. The first Garland victory awarded 7,500 XP and promoted the test character from level 13 to 14. [See the tested gear and outcomes](docs/encounter-balance.md#early-middle-and-late-pacing-spot-checks).
+Regular-enemy HP, attack, and defense follow area-specific limits based on normal gear. The full original and revised stat table is in the ZIP. Pacing spot checks covered level 2 in the Quarry, level 6 in the middle game, and level 14 in the finale. The first Garland victory awarded 7,500 XP and promoted the test character from level 13 to 14. [See the tested gear and outcomes](docs/encounter-balance.md#early-middle-and-late-pacing-spot-checks).
 
 See the [complete stat changes and installation notes](patch/README.txt) and the [encounter results](docs/encounter-balance.md). The main tests used individual native-save fixtures or controller replays. Continuous campaign playthroughs and hardware are outside the verified coverage.
 
@@ -34,7 +34,7 @@ python .\tools\baseline.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .
 The baseline is the original 2Ã— invulnerability patch. The experimental command includes the current encounter changes, experience, player contact, quarry reactions, rings, ring shortcuts, and shop prices.
 
 ```powershell
-python .\tools\experimental.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .\redone-playtest.ips --contact --experience --dulan --elfeilu --gilan --wyvern --istersiva --mountain-and-castle --garland --ex-garland --galbalan --quarry-reactions --rings 'C:\path\to\asar.exe' --shops --shortcuts
+python .\tools\experimental.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .\redone-playtest.ips --contact --experience --dulan --elfeilu --gilan --wyvern --enemy-progression --istersiva --mountain-and-castle --garland --ex-garland --galbalan --quarry-reactions --rings 'C:\path\to\asar.exe' --shops --shortcuts
 ```
 
 Apply either IPS directly to the clean ROM. Applying the expanded gameplay patch produces a 2 MiB LoROM. Asar refreshes the header checksum. The expanded ROM uses the low mirror of the native 8 KiB SRAM window, with the original save-slot byte layout.
