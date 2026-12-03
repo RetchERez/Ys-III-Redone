@@ -1,17 +1,17 @@
-# Ys III Redone v1.0
+# Ys III Rebalanced v1.0
 
 A balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wanderers from Ys*.
 
 **Rings are optional assists.** Learn a boss's openings, use the gear you find along the way, and clear the fight with your sword. An equipped ring can give you extra damage, protection, healing, or more time to react. The release patch has ringless clears at the early, middle, and late checkpoints tested, including EX Garland and Galbalan at level 14.
 
-[Download the patch and installation notes](https://github.com/RetchERez/Ys-III-Redone/releases/tag/v1.0)
+[Download the patch and installation notes](https://github.com/RetchERez/Ys-III-Rebalanced/releases/tag/v1.0)
 
 ![Gilan gameplay](media/gilan-gameplay.gif)
 
 ## Install
 
-1. Download and unzip the [v1.0 release](https://github.com/RetchERez/Ys-III-Redone/releases/download/v1.0/Ys-III-Redone-v1.0.zip).
-2. Apply `Ys III Redone v10.ips` to a clean, unheadered USA ROM using an IPS patcher.
+1. Download and unzip the [v1.0 release](https://github.com/RetchERez/Ys-III-Rebalanced/releases/download/v1.0/Ys-III-Rebalanced-v1.0.zip).
+2. Apply `Ys III Rebalanced v10.ips` to a clean, unheadered USA ROM using an IPS patcher.
 3. Open the patched ROM in your SNES emulator. See `README.txt` in the ZIP for the controls and complete stat changes.
 
 | ROM | CRC32 |
@@ -34,7 +34,7 @@ python .\tools\baseline.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .
 The baseline is the original 2Ã— invulnerability patch. The experimental command includes the current encounter changes, experience, player contact, quarry reactions, rings, ring shortcuts, and shop prices.
 
 ```powershell
-python .\tools\experimental.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .\redone-playtest.ips --contact --experience --dulan --elfeilu --gilan --wyvern --enemy-progression --istersiva --mountain-and-castle --garland --ex-garland --galbalan --quarry-reactions --rings 'C:\path\to\asar.exe' --shops --shortcuts
+python .\tools\experimental.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .\rebalanced-playtest.ips --contact --experience --dulan --elfeilu --gilan --wyvern --enemy-progression --istersiva --mountain-and-castle --garland --ex-garland --galbalan --quarry-reactions --rings 'C:\path\to\asar.exe' --shops --shortcuts
 ```
 
 Apply either IPS directly to the clean ROM. Applying the expanded gameplay patch produces a 2 MiB LoROM. Asar refreshes the header checksum. The expanded ROM uses the low mirror of the native 8 KiB SRAM window, with the original save-slot byte layout.

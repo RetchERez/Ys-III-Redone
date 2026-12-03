@@ -1,4 +1,4 @@
-Ys III Redone v1.0
+Ys III Rebalanced v1.0
 
 - Preserves 40 gameplay ticks of post-damage invulnerability from the 2x patch.
 - Narrows the regular incoming hitbox and requires real rectangle overlap.

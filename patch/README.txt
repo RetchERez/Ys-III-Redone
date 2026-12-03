@@ -1,17 +1,17 @@
-YS III REDONE v1.0
+YS III REBALANCED v1.0
 RetchERezzed
 
 A gameplay balance patch for Ys III: Wanderers from Ys on Super Nintendo.
 
 INSTALLATION
-Apply Ys III Redone v10.ips to a clean, unheadered USA ROM using an IPS
+Apply Ys III Rebalanced v10.ips to a clean, unheadered USA ROM using an IPS
 patcher. The original ROM is 1,048,576 bytes. The patched ROM is a
 2,097,152-byte LoROM. If you want to bring an existing in-game save,
 copy the original 8 KiB SRAM file to the patched game's save filename.
 
 Original ROM CRC32  64A91E64
 Patched ROM CRC32   B6FB8F3C
-IPS SHA-256         203258739fe3d2d1f62040e2bf542a4b6e109d184ad6985219a98aeb3f49a8e6
+IPS SHA-256         3f5b464be905f1172cf54bd8455a6d9da69144817bdf1463edbbecf015cd8d83
 
 COMBAT AND PROGRESSION
 - Post-hit invulnerability goes from 20 to 40 gameplay ticks.
@@ -40,29 +40,29 @@ the active ring continues to act. The RP row shows selected and active
 ring IDs in that order. ID 0 is off.
 
 1 Power       Original adds 16 before enemy defense.
-              Redone adds 35% to positive sword damage, rounds down,
+              Rebalanced adds 35% to positive sword damage, rounds down,
               gives at least +1 on a valid hit and caps damage at 255.
               Original upkeep uses a 16-tick frame-clock threshold.
-              Redone cost is 3 RP per 60 eligible gameplay ticks.
+              Rebalanced cost is 3 RP per 60 eligible gameplay ticks.
 2 Shield      Original increases the effective guard from roughly
               1/4 to 3/8 of defense, using integer shifts.
-              Redone applies 70% of incoming damage, rounded up.
+              Rebalanced applies 70% of incoming damage, rounded up.
               Original upkeep uses a 20-tick frame-clock threshold.
-              Redone cost is 2 RP per 60 eligible ticks.
+              Rebalanced cost is 2 RP per 60 eligible ticks.
 3 Time        Original uses one out of two native object update ticks.
-              Redone uses three out of four. This is the native Time
+              Rebalanced uses three out of four. This is the native Time
               dispatch and its effect depends on the object.
               Original upkeep uses a 20-tick frame-clock threshold.
-              Redone cost is 4 RP per 60 eligible ticks.
+              Rebalanced cost is 4 RP per 60 eligible ticks.
 4 Healing     Original heals 1 HP for 1 RP on its 8-tick cycle while
               eligible.
-              Redone restores 1 HP every 30 eligible ticks and spends
+              Rebalanced restores 1 HP every 30 eligible ticks and spends
               2 RP per HP. Healing requires available HP to restore, a
               living player, and at least 2 RP.
 5 Protection  Original bypasses the common contact check while charged.
-              Redone applies 25% of incoming damage, rounded up.
+              Rebalanced applies 25% of incoming damage, rounded up.
               Original upkeep uses a 4-tick frame-clock threshold.
-              Redone cost is 8 RP per 60 eligible ticks.
+              Rebalanced cost is 8 RP per 60 eligible ticks.
 
 Switching rings preserves fractional upkeep and Healing progress. The
 two counters are independent. X deactivates the active ring, and rings
@@ -74,7 +74,7 @@ actually loses per hit depends on level, armor, shields, and active ring.
 'Original' refers to the unpatched USA ROM.
 
 BOSS STATS (HP / attack / defense)
-Boss or part                    Original          Redone
+Boss or part                    Original          Rebalanced
 Dulan                          255/32/26        108/24/6
 Elfeilu                        255/50/40       165/28/22
 Gilan head                     255/65/50       198/62/26
@@ -92,7 +92,7 @@ Galbalan right hand          255/180/120     192/145/112
 Galbalan core                255/222/160     255/145/108
 
 ADDITIONAL ATTACK STATS
-Enemy part or hazard                    Original   Redone
+Enemy part or hazard                    Original   Rebalanced
 Gilan body, all 13 sections ($23)             65       38
 Elfeilu blade projectile ($8C)                38       21
 Istersiva moving crystal ($8F)                80       46
@@ -111,7 +111,7 @@ REGULAR ENEMIES (HP / attack / defense)
 Rows combine identical spawn records. Roles are hexadecimal game IDs.
 Rings are off for the damage targets. Stages assume ordinary equipment.
 
-Area                 Role   Original      Redone        Spawns
+Area                 Role   Original      Rebalanced        Spawns
 Quarry entrance      $08    12/12/2       12/12/2       11
 Quarry entrance      $09    10/12/2       10/12/2       7
 Waterfall            $0C    20/9/20       20/9/11       5
@@ -150,7 +150,7 @@ The caps rise with Adol's HP and available gear. Some original values
 already meet the targets. Enemy XP, gold, and placements are unchanged.
 
 SHOP PRICES (gold)
-Item                             Original   Redone
+Item                             Original   Rebalanced
 Broad Sword                         8,000    5,500
 Chain Mail                          1,500    1,200
 Banded Armor                       12,000    8,000

@@ -146,7 +146,7 @@ def stat_table(rom):
         "Rows combine identical spawn records. Roles are hexadecimal game IDs.",
         "Rings are off for the damage targets. Stages assume ordinary equipment.",
         "",
-        "Area                 Role   Original      Redone        Spawns",
+        "Area                 Role   Original      Rebalanced        Spawns",
     ]
     for (stage, role, original, patched), count in sorted(
             entries.items(), key=lambda entry: (order[entry[0][0]], *entry[0][1:])):

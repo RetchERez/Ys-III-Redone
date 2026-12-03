@@ -188,15 +188,15 @@ def build_rings(rom, initial_patch, asar, scratch, *, shops=False, shortcuts=Fal
         cartridge.write_bytes(working)
         options = []
         if shops:
-            options.extend(('--define', 'redone_shops=1'))
+            options.extend(('--define', 'rebalanced_shops=1'))
         if shortcuts:
-            options.extend(('--define', 'redone_shortcuts=1'))
+            options.extend(('--define', 'rebalanced_shortcuts=1'))
         if reactions:
-            options.extend(('--define', 'redone_quarry_reactions=1'))
+            options.extend(('--define', 'rebalanced_quarry_reactions=1'))
         if gilan:
-            options.extend(('--define', 'redone_gilan=1'))
+            options.extend(('--define', 'rebalanced_gilan=1'))
         if ex_recovery:
-            options.extend(('--define', 'redone_ex_recovery=1'))
+            options.extend(('--define', 'rebalanced_ex_recovery=1'))
         subprocess.run([str(asar), '--no-title-check', *options, str(assembly), str(cartridge)],
                        check=True)
         modified = cartridge.read_bytes()

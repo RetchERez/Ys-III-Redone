@@ -3,18 +3,18 @@ incsrc "ring-drain.asm"
 incsrc "ring-damage.asm"
 incsrc "sram-map.asm"
 incsrc "contact-edges.asm"
-if defined("redone_shops")
+if defined("rebalanced_shops")
     incsrc "shop-prices.asm"
 endif
-if defined("redone_shortcuts")
+if defined("rebalanced_shortcuts")
     incsrc "ring-shortcuts.asm"
 endif
-if defined("redone_ex_recovery")
+if defined("rebalanced_ex_recovery")
     incsrc "ex-garland-recovery.asm"
 endif
-if defined("redone_gilan")
+if defined("rebalanced_gilan")
     incsrc "gilan.asm"
 endif
-if defined("redone_quarry_reactions")
+if defined("rebalanced_quarry_reactions")
     incsrc "quarry-reaction.asm"
 endif
