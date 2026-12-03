@@ -1,0 +1,3 @@
+level,hp,xp,rp,gold
+2,24,127,36,210
+PASS

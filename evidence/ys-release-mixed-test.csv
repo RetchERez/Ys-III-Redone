@@ -1,0 +1,13 @@
+shield_into_heal,20,100,58,1,2,true
+pending_heal_then_shield,20,100,2,29,2,true
+full_healing_interval,21,98,0,0,2,true
+healing_toggle_interleave,21,98,8,0,2,true
+ineligible_full_health,30,100,11,29,2,true
+ineligible_dead,0,100,11,29,2,true
+one_rp_unspent,20,1,11,29,2,true
+power60,20,97,0,0,2,true
+shield60,20,98,0,0,2,true
+time60,20,96,0,0,2,true
+protection60,20,92,0,0,2,true
+healing29,20,100,0,29,2,true
+healing255_ceiling,128,1,0,0,2,true

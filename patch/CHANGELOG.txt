@@ -1,0 +1,13 @@
+Ys III Redone v1.0
+
+- Preserves 40 gameplay ticks of post-damage invulnerability from the 2x patch.
+- Narrows the regular incoming hitbox and requires real rectangle overlap.
+- Gives two tested quarry enemy roles a short reaction after a valid sword hit.
+- Gives 50% more XP on the regular award route and increases the native
+  scripted XP award chunk by the same factor. Crossed levels are processed
+  through the original level cap.
+- Reworks five rings, including their resource costs, and adds X/L/R
+  shortcuts and a selected/active ring display.
+- Lowers eight shop prices and keeps the native starter equipment costs.
+- Tunes all thirteen named bosses individually. Gilan's vulnerable snout
+  matches the visible art more closely. EX Garland's victory restores HP.

@@ -1,0 +1,49 @@
+# Ys III Redone v1.0
+
+A Vanilla+ balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wanderers from Ys*.
+
+[Download the patch and installation notes](https://github.com/RetchERez/Ys-III-Redone/releases/tag/v1.0)
+
+![Gilan gameplay](media/gilan-gameplay.gif)
+
+## Install
+
+Apply [Ys III Redone v10.ips](patch/Ys%20III%20Redone%20v10.ips) to the clean unheadered USA ROM.
+
+| ROM | CRC32 |
+| --- | --- |
+| Original USA ROM | `64A91E64` |
+| Patched ROM | `634291B2` |
+
+See the [changelog](patch/CHANGELOG.txt) and [encounter results](docs/encounter-balance.md). The main tests used individual native-save fixtures or controller replays. Continuous campaign playthroughs and hardware are outside the verified coverage.
+
+## Build
+
+Use Python 3, Asar 1.91, and an unheadered USA ROM with CRC32 `64A91E64`. The scripts check the complete SHA-256, read the original ROM without modifying it, and require a fresh output filename.
+
+```powershell
+python .\tools\baseline.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .\baseline-copy.ips
+```
+
+The baseline is the original 2Ã— invulnerability patch. The experimental command includes the current encounter changes, experience, player contact, quarry reactions, rings, ring shortcuts, and shop prices.
+
+```powershell
+python .\tools\experimental.py 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' .\redone-playtest.ips --contact --experience --dulan --elfeilu --gilan --wyvern --istersiva --mountain-and-castle --garland --ex-garland --galbalan --quarry-reactions --rings 'C:\path\to\asar.exe' --shops --shortcuts
+```
+
+Apply either IPS directly to the clean ROM. Applying the expanded gameplay patch produces a 2 MiB LoROM. Asar refreshes the header checksum. The expanded ROM uses the low mirror of the native 8 KiB SRAM window, with the original save-slot byte layout.
+
+## Playtest controls
+
+- **X** toggles the selected acquired ring.
+- **L and R** select an acquired ring without changing the active one.
+- The two IDs after the RP count show selected and active ring. IDs 1 through 5 are Power, Shield, Time, Healing, and Protection. An active ID of 0 means the ring is off.
+
+## Verification
+
+```powershell
+python -m unittest discover -s tests -v
+python .\tests\mesen\run.py 'C:\path\to\Mesen.exe' 'D:\SNES\Roms\Ys III - Wanderers from Ys (USA).sfc' 'C:\path\to\new-test-folder'
+```
+
+[Encounter balance](docs/encounter-balance.md) records the gear, levels, input strategies, results, and fixture limits for boss tests. [Timer evidence](docs/timer-evidence.md) describes the observed post-hit protection window. The trace directory also holds isolated arithmetic and live replay results.
