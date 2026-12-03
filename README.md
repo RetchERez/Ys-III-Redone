@@ -2,7 +2,7 @@
 
 A balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wanderers from Ys*.
 
-**Rings are optional assists.** Learn a boss's openings, use the gear you find along the way, and clear the fight with your sword. An equipped ring can give you extra damage, protection, healing, or more time to react. Each of the 13 named bosses has a tested ringless clear at an appropriate loadout. EX Garland has a confirmed ringless clear at level 14.
+**Rings are optional assists.** Learn a boss's openings, use the gear you find along the way, and clear the fight with your sword. An equipped ring can give you extra damage, protection, healing, or more time to react. The release patch has ringless clears at the early, middle, and late checkpoints tested, including EX Garland and Galbalan at level 14.
 
 [Download the patch and installation notes](https://github.com/RetchERez/Ys-III-Redone/releases/tag/v1.0)
 
@@ -18,6 +18,8 @@ A balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wanderers f
 | --- | --- |
 | Original USA ROM | `64A91E64` |
 | Patched ROM | `634291B2` |
+
+Pacing spot checks covered level 2 in the Quarry, level 6 in the middle game, and level 14 in the finale. The first Garland victory awarded 7,500 XP and promoted the test character from level 13 to 14. [See the tested gear and outcomes](docs/encounter-balance.md#early-middle-and-late-pacing-spot-checks).
 
 See the [complete stat changes and installation notes](patch/README.txt) and the [encounter results](docs/encounter-balance.md). The main tests used individual native-save fixtures or controller replays. Continuous campaign playthroughs and hardware are outside the verified coverage.
 

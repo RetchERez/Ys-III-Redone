@@ -119,13 +119,21 @@ Mirror of Illusion                    500      350
 Amulet                              1,000      600
 
 TEST COVERAGE
-Individual emulator encounters verified a ringless clear for all 13
-named bosses at the tested loadouts. EX Garland cleared at level 14
+Targeted encounter testing across the tuning and release builds
+recorded ringless clears at the tested loadouts. EX Garland cleared at level 14
 with Flame Sword, Battle Armor, and Battle Shield. Standing just
 inside the lightning's inner edge let Adol land 19 sword hits without
 using a ring or item. A closer approach took repeated body hits and
 ended in defeat. Two missed lightning dodges still left 92 HP before recovery in
 a separate winning replay. Galbalan cleared ringless at levels 14 and 16.
+
+The pacing spot checks used regular gear with no rings. At level 2,
+Adol reached Robert's Pendant using one Herb and beat Dulan in a separate
+run with 9 of 30 HP left and no Herb. At level 6, Gilan cleared with
+Chain Mail and one Herb. Wyvern cleared with the starter Leather Armor
+and no damage. With 32,500 starting XP, the first Garland victory added
+7,500 XP and promoted Adol to level 14, the tested level for both final
+fights. Galbalan ended with 26 HP after one Herb.
 
 With the final hitboxes, the timed level-7 Gilan clear ended at 17 HP.
 The rush route lost 43 HP and left Gilan at 106 HP after 80 seconds.

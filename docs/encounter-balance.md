@@ -2,6 +2,18 @@
 
 All samples use the verified USA revision. The jobs start from a matching movie frame or a saved position. Equipment and stats are set once at the start of a controlled fight when a comparable route requires it. Technical runs that hold HP fixed are excluded from balance judgments.
 
+## Early, middle, and late pacing spot checks
+
+These focused replays used the v1.0 patch, regular equipment and no equipped rings. Each started from its own checkpoint.
+
+| Checkpoint | Loadout and result |
+| --- | --- |
+| Tigray Quarry slime corridor and Dulan | Level 2 with Short Sword, Leather Armor, and Wood Shield. Adol reached Robert's Pendant after taking a 28 HP hit and using one Herb. In a separate Dulan clear, he finished at 9 of 30 HP with no Herb. The victory awarded 300 XP and 400 gold. |
+| Gilan and Wyvern | Level 6 with Long Sword and Small Shield. Gilan cleared with Chain Mail and one Herb, with 17 of 70 HP remaining. The level-7 run with the same gear also ended at 17 HP and used no Herb. Wyvern cleared with starter Leather Armor and all 70 HP. |
+| Garland, EX Garland, and Galbalan | With Flame Sword, Battle Armor, and Battle Shield, the first Garland fight awarded 7,500 XP. The test started at level 13 with 32,500 XP and promoted to level 14 through that victory. At level 14, EX Garland cleared with 92 HP after two missed lightning dodges, and Galbalan finished with 26 HP after one Herb. The level-13 attempts against both final encounters lost. |
+
+Halabus and Jilderos awarded 6,000 and 6,600 XP in separate story boss tests. This verifies the late story payouts that contribute to reaching level 14. These checkpoints establish the tested fights and the sampled Quarry crossing. XP and gold totals vary with which enemies players fight between checkpoints.
+
 ## Dulan
 
 The clean level-3 run used a Short Sword, Leather Armor and Wood Shield with 40 HP, 30 STR and 40 DEF. Ringless recorded inputs never lowered the boss from 255 HP. Adol died. Live object ID $04 had 32 contact attack and 26 defense, which match the unique spawn-record sequence at ROM offset $0896AB.
@@ -20,7 +32,7 @@ In the sampled quarry contact, the old incoming test accepted a zero-area corner
 
 The reaction candidate uses the leading six ticks of the native contact cooldown to interrupt active quarry enemies with roles $08 and $09. A valid hit during an existing cooldown keeps its current expiry. In the controlled quarry replay, a level-1 Short Sword hit reduced the same role-$09 object from 10 to 1 HP in both builds. Its original movement continued at two pixels per tick. The candidate held the actor at x252 for six additional ticks and then resumed normal movement. Fixture HP was clamped to keep both runs comparable. No recoil distance or change to boss movement is included in this reaction.
 
-The Elfeilu candidate changes the body to 165 HP, 28 attack and 22 defense and the separate $8C projectile to 26 attack. At level 3 with the same Long Sword, the exact replay won in 15 successful hits without incoming damage. A run that rushed in without timing attacks died with Elfeilu at 165 HP. In a run with jumps delayed eight frames, Adol died with Elfeilu at 121 HP after four hits. A second mistiming run that omitted roughly half the jumps also died. These compare the effect of input timing under a single gear tier. They do not establish a typical clear time.
+The Elfeilu candidate changes the body to 165 HP, 28 attack and 22 defense and the separate $8C projectile to 26 attack. At level 3 with the same Long Sword, the exact replay won in 15 successful hits without incoming damage. A run that rushed in without timing attacks died with Elfeilu at 165 HP. In a run with jumps delayed eight frames, Adol died with Elfeilu at 121 HP after four hits. A second mistiming run that omitted roughly half the jumps also died. These compare the effect of input timing under a single gear tier. They do not establish a typical clear time. In the final v1.0 spot check, the level-4 routes tried with Long Sword and starter armor lost. The recorded successful Elfeilu route is from the tuning build.
 
 ## Wyvern
 
