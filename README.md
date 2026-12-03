@@ -15,7 +15,7 @@ Apply [Ys III Redone v10.ips](patch/Ys%20III%20Redone%20v10.ips) to the clean un
 | Original USA ROM | `64A91E64` |
 | Patched ROM | `634291B2` |
 
-See the [changelog](patch/CHANGELOG.txt) and [encounter results](docs/encounter-balance.md). The main tests used individual native-save fixtures or controller replays. Continuous campaign playthroughs and hardware are outside the verified coverage.
+See the [complete stat changes and installation notes](patch/README.txt) and the [encounter results](docs/encounter-balance.md). The main tests used individual native-save fixtures or controller replays. Continuous campaign playthroughs and hardware are outside the verified coverage.
 
 ## Build
 

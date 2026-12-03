@@ -1,27 +1,142 @@
-Ys III Redone v1.0
+YS III REDONE v1.0
 RetchERezzed
 
-Gameplay balance patch for Ys III: Wanderers from Ys on Super Nintendo.
+A gameplay balance patch for Ys III: Wanderers from Ys on Super Nintendo.
 
-INSTALL
-Apply Ys III Redone v10.ips to your own clean, unheadered USA dump. The
-original file is 1,048,576 bytes. The patched result is a 2 MiB LoROM.
-Apply this IPS directly to the original dump. Copy your 8 KiB SRAM save to
-the patched ROM's matching save filename if you want to continue a save.
+INSTALLATION
+Apply Ys III Redone v10.ips to a clean, unheadered USA ROM using an IPS
+patcher. The original ROM is 1,048,576 bytes. The patched ROM is a
+2,097,152-byte LoROM. If you want to bring an existing in-game save,
+copy the original 8 KiB SRAM file to the patched game's save filename.
 
-Original CRC32  64A91E64
-Patched CRC32   634291B2
+Original ROM CRC32  64A91E64
+Patched ROM CRC32   634291B2
+IPS SHA-256         203258739fe3d2d1f62040e2bf542a4b6e109d184ad6985219a98aeb3f49a8e6
 
-CONTROLS
-X toggles your selected ring. L and R cycle the acquired rings.
-The RP row shows the selected ID followed by the active ID.
-0 is off. 1–5 are Power, Shield, Time, Healing, and Protection.
+COMBAT AND PROGRESSION
+- Post-hit invulnerability goes from 20 to 40 gameplay ticks.
+- Adol's regular standing/moving incoming rectangle goes from 16x24
+  to 12x22 pixels. The common incoming check requires positive overlap
+  on both axes. Touching only along an edge or corner deals no damage.
+  The game evaluates sword hits before incoming contact.
+- Active, on-screen quarry enemy roles $08/$09 pause their movement
+  during the first six ticks of the 16-tick native contact cooldown
+  after a valid sword hit. Another hit keeps an existing cooldown's
+  expiry.
+- Gilan's sword target extends up to 8 pixels toward its snout. Its
+  ordinary horizontal tracking distance goes from 192 to 128 pixels
+  and its upper turn moves from Y32 to Y56. Touch damage uses its
+  separate native collision check.
+- Normal enemy XP goes from the base award to floor(base XP x 1.5).
+  The separate scripted XP payout increment goes from 20 to 30.
+  XP saturates at 65,535, and all crossed level thresholds are processed
+  in one check, up to level 16.
+- First-time EX Garland victory restores Adol's HP to its current
+  maximum. The recovery restores HP only.
 
-Ringless boss runs use gear available at their tested stages. Rings provide
-different approaches to combat. Check CHANGELOG.txt for the balance changes.
+RINGS
+X toggles the selected ring. L and R cycle between acquired rings while
+the active ring continues to act. The RP row shows selected and active
+ring IDs in that order. ID 0 is off.
+
+1 Power       Original adds 16 before enemy defense.
+              Redone adds 35% to positive sword damage, rounds down,
+              gives at least +1 on a valid hit and caps damage at 255.
+              Original upkeep uses a 16-tick frame-clock threshold.
+              Redone cost is 3 RP per 60 eligible gameplay ticks.
+2 Shield      Original increases the effective guard from roughly
+              1/4 to 3/8 of defense, using integer shifts.
+              Redone applies 70% of incoming damage, rounded up.
+              Original upkeep uses a 20-tick frame-clock threshold.
+              Redone cost is 2 RP per 60 eligible ticks.
+3 Time        Original uses one out of two native object update ticks.
+              Redone uses three out of four. This is the native Time
+              dispatch and its effect depends on the object.
+              Original upkeep uses a 20-tick frame-clock threshold.
+              Redone cost is 4 RP per 60 eligible ticks.
+4 Healing     Original heals 1 HP for 1 RP on its 8-tick cycle while
+              eligible.
+              Redone restores 1 HP every 30 eligible ticks and spends
+              2 RP per HP. Healing requires available HP to restore, a
+              living player, and at least 2 RP.
+5 Protection  Original bypasses the common contact check while charged.
+              Redone applies 25% of incoming damage, rounded up.
+              Original upkeep uses a 4-tick frame-clock threshold.
+              Redone cost is 8 RP per 60 eligible ticks.
+
+Switching rings preserves fractional upkeep and Healing progress. The
+two counters are independent. X deactivates the active ring, and rings
+deactivate when their reserve is exhausted.
+
+ENCOUNTER STATS
+HP, attack, and defense are the ROM's raw encounter stats. The HP Adol
+actually loses per hit depends on level, armor, shields, and active ring.
+'Original' refers to the unpatched USA ROM.
+
+BOSS STATS (HP / attack / defense)
+Boss or part                    Original          Redone
+Dulan                          255/32/26        108/24/6
+Elfeilu                        255/50/40       165/28/22
+Gilan head                     255/65/50       198/62/26
+Wyvern                        255/120/60       255/52/36
+Istersiva                     255/100/60       220/72/48
+Harpy                        255/120/120       230/61/64
+Gildias head                 255/140/120       255/76/78
+Halvalger                    255/150/120       255/95/84
+Halabus                      255/160/120      255/106/79
+Jilderos                     255/210/130      255/112/97
+Garland                      255/230/150     216/108/112
+EX Garland                   255/220/150     242/145/130
+Galbalan left hand           255/180/120     192/145/112
+Galbalan right hand          255/180/120     192/145/112
+Galbalan core                255/222/160     255/145/108
+
+ADDITIONAL ATTACK STATS
+Enemy part or hazard                    Original   Redone
+Gilan body, all 13 sections ($23)             65       38
+Elfeilu blade projectile ($8C)                38       26
+Istersiva moving crystal ($8F)                80       46
+Istersiva moving crystal ($8E)                80       46
+Istersiva spike ($90)                        100       64
+Harpy projectile ($91)                        85       61
+Gildias fireball ($92)                        96       69
+Jilderos arena sweep ($5A)                   255      140
+Garland/EX lightning ($62)                   230      152
+Garland/EX projectile ($97)                  120      105
+Galbalan phase-two projectile ($A8)          120      114
+Galbalan phase-two projectile ($A7)          120      114
+Galbalan ground beam ($A9)                   190      170
+
+SHOP PRICES (gold)
+Item                             Original   Redone
+Broad Sword                         8,000    5,500
+Chain Mail                          1,500    1,200
+Banded Armor                       12,000    8,000
+Large Shield                        6,000    4,000
+Banded Shield                      10,000    7,000
+Brocia's Secret Medicine            1,000      750
+Mirror of Illusion                    500      350
+Amulet                              1,000      600
 
 TEST COVERAGE
-Targeted emulator tests cover the thirteen bosses, 40-tick hit protection,
-experience, ring resources and hotkeys, shop prices, and native SRAM loading.
-The boss tests use individual encounters. Continuous campaign playthroughs
-and physical hardware are outside the verified coverage for this release.
+Individual emulator encounters verified a ringless clear for all 13
+named bosses at the tested loadouts. EX Garland's confirmed ringless
+clear is at level 15. Galbalan cleared ringless at levels 14 and 16.
+Both deliberate and reckless controller routes were sampled. With
+the final hitboxes, the timed level-7 Gilan clear ended at 17 HP. The
+rush route lost 43 HP and left Gilan at 106 HP after 80 seconds.
+
+A second level-14 EX Garland comparison used the same Flame Sword,
+Battle Armor, Battle Shield, and one Medicinal Herb. Valid sword hits
+did 13 damage without a ring and 17 with Power. Lightning took 59 HP
+without a ring and 42 with Shield.
+
+The closest ring-assisted level-14 attempt left EX Garland at 4 HP.
+The level-14 ringless routes in this comparison ended without a clear.
+
+The follow-up also reran 65 shop transactions, five recharge cases,
+13 ring CPU cases, and 46 paired baseline/patched CPU checks for
+contact, experience, and promotion. The ROM audit checked each
+listed stat or price against the original and patched data. The
+tests use individual encounters and controlled fixtures. Continuous
+campaign playthroughs and physical hardware are outside the coverage.
