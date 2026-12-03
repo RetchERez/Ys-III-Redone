@@ -64,6 +64,6 @@ The final level-14 ringless replay started from a cold native save with Flame Sw
 
 ## EX Garland
 
-With Flame Sword, Battle Armor, and Battle Shield, the level-15 ringless replay took 11 hits and consumed one Medicinal Herb. It finished with 20 HP just before the native victory recovery. Lightning took 54 HP per hit at that tier. Level-14 attempts with other approaches died and remain outside the confirmed clear range.
+The published v1.0 ROM cleared at level 14 with Flame Sword, Battle Armor, and Battle Shield. The controller replay started from a cold native save and used no ring or item. It stayed just inside the lightning's inner edge and landed 19 hits for 13 damage each, with 210 HP at victory. One step farther in caused a defeat with 73 boss HP remaining. A mistimed replay also cleared, with 92 HP before recovery. At level 15, another ringless route took 11 hits and finished at 20 HP before the victory recovery after using one Medicinal Herb.
 
 On the native victory path, $17:D401 commits the persisted $0E79 encounter-clear flag. The recovery uses this write and leaves RP and inventory alone. In a focused integration test, setting the boss to one HP let a real sword strike trigger the event. Adol had taken a 44-HP hit, falling from 210 to 166. The victory restored him to 255 HP with RP still at 255 and the ring off. The native transition into the final arena proceeded normally. This checks the event, not a full-health boss clear.

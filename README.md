@@ -1,6 +1,8 @@
 # Ys III Redone v1.0
 
-A Vanilla+ balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wanderers from Ys*.
+A balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wanderers from Ys*.
+
+**Rings are optional assists.** Learn a boss's openings, use the gear you find along the way, and clear the fight with your sword. An equipped ring can give you extra damage, protection, healing, or more time to react. Each of the 13 named bosses has a tested ringless clear at an appropriate loadout. EX Garland has a confirmed ringless clear at level 14.
 
 [Download the patch and installation notes](https://github.com/RetchERez/Ys-III-Redone/releases/tag/v1.0)
 
@@ -8,7 +10,9 @@ A Vanilla+ balance patch by RetchERezzed for the USA SNES edition of *Ys III: Wa
 
 ## Install
 
-Apply [Ys III Redone v10.ips](patch/Ys%20III%20Redone%20v10.ips) to the clean unheadered USA ROM.
+1. Download and unzip the [v1.0 release](https://github.com/RetchERez/Ys-III-Redone/releases/download/v1.0/Ys-III-Redone-v1.0.zip).
+2. Apply `Ys III Redone v10.ips` to a clean, unheadered USA ROM using an IPS patcher.
+3. Open the patched ROM in your SNES emulator. See `README.txt` in the ZIP for the controls and complete stat changes.
 
 | ROM | CRC32 |
 | --- | --- |

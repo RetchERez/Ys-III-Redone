@@ -35,7 +35,7 @@ COMBAT AND PROGRESSION
   maximum. The recovery restores HP only.
 
 RINGS
-X toggles the selected ring. L and R cycle between acquired rings while
+Rings are optional assists. X toggles the selected ring. L and R cycle between acquired rings while
 the active ring continues to act. The RP row shows selected and active
 ring IDs in that order. ID 0 is off.
 
@@ -120,19 +120,15 @@ Amulet                              1,000      600
 
 TEST COVERAGE
 Individual emulator encounters verified a ringless clear for all 13
-named bosses at the tested loadouts. EX Garland's confirmed ringless
-clear is at level 15. Galbalan cleared ringless at levels 14 and 16.
-Both deliberate and reckless controller routes were sampled. With
-the final hitboxes, the timed level-7 Gilan clear ended at 17 HP. The
-rush route lost 43 HP and left Gilan at 106 HP after 80 seconds.
+named bosses at the tested loadouts. EX Garland cleared at level 14
+with Flame Sword, Battle Armor, and Battle Shield. Standing just
+inside the lightning's inner edge let Adol land 19 sword hits without
+using a ring or item. A closer approach took repeated body hits and
+ended in defeat. Two missed lightning dodges still left 92 HP before recovery in
+a separate winning replay. Galbalan cleared ringless at levels 14 and 16.
 
-A second level-14 EX Garland comparison used the same Flame Sword,
-Battle Armor, Battle Shield, and one Medicinal Herb. Valid sword hits
-did 13 damage without a ring and 17 with Power. Lightning took 59 HP
-without a ring and 42 with Shield.
-
-The closest ring-assisted level-14 attempt left EX Garland at 4 HP.
-The level-14 ringless routes in this comparison ended without a clear.
+With the final hitboxes, the timed level-7 Gilan clear ended at 17 HP.
+The rush route lost 43 HP and left Gilan at 106 HP after 80 seconds.
 
 The follow-up also reran 65 shop transactions, five recharge cases,
 13 ring CPU cases, and 46 paired baseline/patched CPU checks for
